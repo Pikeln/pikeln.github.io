@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="es-MX">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bruce Pacheco | Infraestructura y Consultoría Tecnológica</title>
+    <meta name="description"
+        content="Bruce Pacheco. Profesional de infraestructura y consultoría tecnológica con trayectoria desde 2008: servidores, virtualización, redes, Microsoft 365 y cloud.">
+    <meta name="author" content="Bruce Pacheco">
+    <meta name="theme-color" content="#07090f">
+    <meta property="og:title" content="Bruce Pacheco | Infraestructura y Consultoría Tecnológica">
+    <meta property="og:description" content="Trayectoria en tecnologías de información desde 2008.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://brucepacheco.github.io/">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23e8edf5'%3EBP%3C/text%3E%3Ccircle cx='50' cy='45' r='4' fill='%2366d1ff'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #07090f;
+            --bg-2: #0b0f18;
+            --surface: rgba(255, 255, 255, .035);
+            --surface-2: rgba(255, 255, 255, .06);
+            --line: rgba(255, 255, 255, .08);
+            --line-2: rgba(255, 255, 255, .14);
+            --text: #e8edf5;
+            --muted: #8b95a7;
+            --soft: #b9c2d0;
+            --accent: #66d1ff;
+            --accent-2: #8b9dff;
+            --gold: #d9b979;
+            --radius: 20px;
+            --max: 1160px;
+            --font: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font: 400 16px/1.7 var(--font);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: #05101a
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 6px
+        }
+
+        .skip {
+            position: absolute;
+            left: -999px;
+            top: 12px;
+            background: var(--accent);
+            color: #05101a;
+            padding: .6rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            z-index: 100
+        }
+
+        .skip:focus {
+            left: 12px
+        }
+
+        .wrap {
+            width: min(var(--max), 100% - 2.5rem);
+            margin-inline: auto
+        }
+
+        /* Fondo atmosférico */
+        .bg-glow {
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 900px;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden
+        }
+
+        .bg-glow::before {
+            content: "";
+            position: absolute;
+            width: 780px;
+            height: 780px;
+            left: 50%;
+            top: -360px;
+            transform: translateX(-30%);
+            background: radial-gradient(closest-side, rgba(102, 209, 255, .16), rgba(139, 157, 255, .08) 55%, transparent 75%);
+            filter: blur(20px)
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 75%);
+            opacity: .5
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: saturate(160%) blur(14px);
+            -webkit-backdrop-filter: saturate(160%) blur(14px);
+            background: rgba(7, 9, 15, .72);
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s
+        }
+
+        header.scrolled {
+            border-color: var(--line)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            font-weight: 600;
+            letter-spacing: -.01em
+        }
+
+        .mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: .8rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #141a28, #0b0f18);
+            border: 1px solid var(--line-2);
+            position: relative
+        }
+
+        .mark::after {
+            content: "";
+            position: absolute;
+            right: 6px;
+            top: 6px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent)
+        }
+
+        .menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none
+        }
+
+        .menu a {
+            font-size: .9rem;
+            color: var(--muted);
+            transition: color .2s
+        }
+
+        .menu a:hover {
+            color: var(--text)
+        }
+
+        .nav-cta {
+            font-size: .85rem;
+            font-weight: 600;
+            padding: .55rem 1rem;
+            border: 1px solid var(--line-2);
+            border-radius: 999px;
+            transition: all .25s
+        }
+
+        .nav-cta:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        .toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--line-2);
+            color: var(--text);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            cursor: pointer
+        }
+
+        .toggle span,
+        .toggle span::before,
+        .toggle span::after {
+            display: block;
+            width: 16px;
+            height: 1.5px;
+            background: currentColor;
+            margin: auto;
+            position: relative;
+            transition: .25s
+        }
+
+        .toggle span::before,
+        .toggle span::after {
+            content: "";
+            position: absolute;
+            left: 0
+        }
+
+        .toggle span::before {
+            top: -5px
+        }
+
+        .toggle span::after {
+            top: 5px
+        }
+
+        .toggle[aria-expanded="true"] span {
+            background: transparent
+        }
+
+        .toggle[aria-expanded="true"] span::before {
+            top: 0;
+            transform: rotate(45deg)
+        }
+
+        .toggle[aria-expanded="true"] span::after {
+            top: 0;
+            transform: rotate(-45deg)
+        }
+
+        /* Hero */
+        .hero {
+            padding: clamp(5rem, 12vw, 9rem) 0 clamp(4rem, 8vw, 6rem);
+            position: relative
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            font-size: .8rem;
+            color: var(--soft);
+            padding: .4rem .9rem .4rem .5rem;
+            border: 1px solid var(--line-2);
+            border-radius: 999px;
+            background: var(--surface)
+        }
+
+        .badge b {
+            font-weight: 600;
+            color: #05101a;
+            background: var(--accent);
+            padding: .1rem .55rem;
+            border-radius: 999px;
+            font-size: .72rem;
+            letter-spacing: .04em
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 8.5vw, 6.4rem);
+            line-height: 1;
+            letter-spacing: -.045em;
+            font-weight: 700;
+            margin: 1.6rem 0 1.4rem
+        }
+
+        h1 .grad {
+            background: linear-gradient(100deg, #fff 10%, #b8e9ff 45%, var(--accent-2) 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .hero p.lead {
+            font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+            color: var(--soft);
+            max-width: 680px;
+            line-height: 1.6
+        }
+
+        .hero p.lead strong {
+            color: var(--text);
+            font-weight: 600
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .9rem;
+            margin-top: 2.4rem
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            padding: .9rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: .95rem;
+            transition: transform .25s, box-shadow .25s, background .25s
+        }
+
+        .btn-primary {
+            background: var(--text);
+            color: #07090f
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 40px -12px rgba(102, 209, 255, .55)
+        }
+
+        .btn-ghost {
+            border: 1px solid var(--line-2);
+            color: var(--text)
+        }
+
+        .btn-ghost:hover {
+            background: var(--surface-2)
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px
+        }
+
+        /* Franja de datos */
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: clamp(4rem, 9vw, 6.5rem);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+            overflow: hidden
+        }
+
+        .fact {
+            padding: 1.6rem 1.7rem;
+            border-right: 1px solid var(--line)
+        }
+
+        .fact:last-child {
+            border-right: 0
+        }
+
+        .fact .num {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -.03em
+        }
+
+        .fact .lbl {
+            font-size: .82rem;
+            color: var(--muted);
+            margin-top: .2rem;
+            line-height: 1.4
+        }
+
+        /* Secciones */
+        section {
+            padding: clamp(4.5rem, 10vw, 7.5rem) 0;
+            position: relative
+        }
+
+        .kicker {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.2rem
+        }
+
+        .kicker::before {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: var(--accent)
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4.8vw, 3.3rem);
+            line-height: 1.08;
+            letter-spacing: -.035em;
+            font-weight: 700;
+            max-width: 760px
+        }
+
+        h2 span {
+            color: var(--muted)
+        }
+
+        .sec-intro {
+            color: var(--muted);
+            max-width: 620px;
+            margin-top: 1.2rem;
+            font-size: 1.05rem
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--line-2), transparent)
+        }
+
+        /* Sobre mí */
+        .about {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: clamp(2.5rem, 6vw, 5rem);
+            align-items: start
+        }
+
+        .about-text p {
+            color: var(--soft);
+            font-size: 1.08rem;
+            margin-bottom: 1.2rem
+        }
+
+        .about-text p strong {
+            color: var(--text);
+            font-weight: 600
+        }
+
+        .timeline {
+            list-style: none;
+            border-left: 1px solid var(--line-2);
+            padding-left: 1.8rem;
+            margin-top: .5rem
+        }
+
+        .timeline li {
+            position: relative;
+            padding-bottom: 2rem
+        }
+
+        .timeline li:last-child {
+            padding-bottom: 0
+        }
+
+        .timeline li::before {
+            content: "";
+            position: absolute;
+            left: calc(-1.8rem - 5px);
+            top: .45rem;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--accent)
+        }
+
+        .timeline li.now::before {
+            background: var(--accent);
+            box-shadow: 0 0 0 5px rgba(102, 209, 255, .15)
+        }
+
+        .timeline .yr {
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            color: var(--accent);
+            text-transform: uppercase
+        }
+
+        .timeline h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: .15rem 0 .25rem
+        }
+
+        .timeline p {
+            color: var(--muted);
+            font-size: .93rem
+        }
+
+        /* Tarjetas de experiencia */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.1rem;
+            margin-top: 3.2rem
+        }
+
+        .card {
+            position: relative;
+            padding: 2rem;
+            border-radius: var(--radius);
+            background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015));
+            border: 1px solid var(--line);
+            overflow: hidden;
+            transition: border-color .35s, transform .35s
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), rgba(102, 209, 255, .09), transparent 45%);
+            opacity: 0;
+            transition: opacity .35s;
+            pointer-events: none
+        }
+
+        .card:hover {
+            border-color: var(--line-2);
+            transform: translateY(-3px)
+        }
+
+        .card:hover::before {
+            opacity: 1
+        }
+
+        .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: var(--surface-2);
+            border: 1px solid var(--line-2);
+            margin-bottom: 1.4rem;
+            color: var(--accent)
+        }
+
+        .icon svg {
+            width: 21px;
+            height: 21px
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -.015em;
+            margin-bottom: .6rem
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: .97rem
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .45rem;
+            margin-top: 1.4rem
+        }
+
+        .tag {
+            font-size: .78rem;
+            color: var(--soft);
+            padding: .3rem .7rem;
+            border-radius: 999px;
+            border: 1px solid var(--line-2);
+            background: rgba(255, 255, 255, .02)
+        }
+
+        /* Proyectos */
+        .projects {
+            display: grid;
+            gap: 1.1rem;
+            margin-top: 3.2rem
+        }
+
+        .project {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            padding: 2.4rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            background: var(--surface);
+            transition: border-color .35s
+        }
+
+        .project:hover {
+            border-color: var(--line-2)
+        }
+
+        .project .idx {
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+            padding-top: .3rem
+        }
+
+        .project h3 {
+            font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+            letter-spacing: -.02em;
+            font-weight: 600;
+            margin-bottom: .8rem
+        }
+
+        .project p {
+            color: var(--soft);
+            max-width: 760px
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.8rem;
+            padding-top: 1.6rem;
+            border-top: 1px solid var(--line)
+        }
+
+        .meta dt {
+            font-size: .72rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: .35rem
+        }
+
+        .meta dd {
+            font-size: .92rem;
+            color: var(--text)
+        }
+
+        .note {
+            font-size: .85rem;
+            color: var(--muted);
+            margin-top: 1.4rem;
+            display: flex;
+            gap: .5rem;
+            align-items: center
+        }
+
+        .note::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold)
+        }
+
+        /* Credenciales */
+        .cred-feature {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 3.2rem;
+            padding: 2.4rem;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, rgba(102, 209, 255, .1), rgba(139, 157, 255, .05) 50%, rgba(255, 255, 255, .02));
+            border: 1px solid rgba(102, 209, 255, .25)
+        }
+
+        .cred-feature .lvl {
+            font-size: .75rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600
+        }
+
+        .cred-feature h3 {
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            letter-spacing: -.02em;
+            margin: .4rem 0 .3rem
+        }
+
+        .cred-feature p {
+            color: var(--soft)
+        }
+
+        .code {
+            font-size: clamp(2.4rem, 6vw, 3.6rem);
+            font-weight: 700;
+            letter-spacing: -.04em;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(102, 209, 255, .7)
+        }
+
+        .cred-groups {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.1rem;
+            margin-top: 1.1rem
+        }
+
+        .cred-group {
+            padding: 1.8rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            background: var(--surface)
+        }
+
+        .cred-group h4 {
+            font-size: .75rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 1.1rem
+        }
+
+        .cred-list {
+            list-style: none;
+            display: grid;
+            gap: .7rem
+        }
+
+        .cred-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding-bottom: .7rem;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .cred-list li:last-child {
+            border-bottom: 0;
+            padding-bottom: 0
+        }
+
+        .cred-list b {
+            font-weight: 600;
+            font-variant-numeric: tabular-nums
+        }
+
+        .cred-list span {
+            font-size: .85rem;
+            color: var(--muted);
+            text-align: right
+        }
+
+        /* En desarrollo */
+        .focus {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-top: 2.4rem
+        }
+
+        .focus .tag {
+            font-size: .88rem;
+            padding: .5rem 1rem
+        }
+
+        /* Contacto */
+        .contact {
+            text-align: center;
+            padding: clamp(3.5rem, 8vw, 5.5rem) clamp(1.5rem, 5vw, 4rem);
+            border-radius: 28px;
+            border: 1px solid var(--line);
+            background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(102, 209, 255, .12), transparent 70%), var(--bg-2)
+        }
+
+        .contact h2 {
+            margin-inline: auto
+        }
+
+        .contact p {
+            color: var(--muted);
+            max-width: 520px;
+            margin: 1.2rem auto 0
+        }
+
+        .contact .actions {
+            justify-content: center
+        }
+
+        footer {
+            padding: 2.5rem 0 3rem;
+            border-top: 1px solid var(--line);
+            margin-top: clamp(4rem, 8vw, 6rem)
+        }
+
+        .foot {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: .85rem;
+            color: var(--muted)
+        }
+
+        /* Animación de entrada */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1)
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: none
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+                scroll-behavior: auto !important
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* Responsive */
+        @media (max-width:920px) {
+            .about {
+                grid-template-columns: 1fr
+            }
+
+            .cred-groups {
+                grid-template-columns: 1fr
+            }
+
+            .facts {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .fact:nth-child(2) {
+                border-right: 0
+            }
+
+            .fact:nth-child(-n+2) {
+                border-bottom: 1px solid var(--line)
+            }
+        }
+
+        @media (max-width:760px) {
+            .toggle {
+                display: block
+            }
+
+            .nav-cta {
+                display: none
+            }
+
+            .menu {
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background: rgba(7, 9, 15, .97);
+                border-bottom: 1px solid var(--line);
+                padding: .5rem 1.25rem 1.2rem;
+                display: none
+            }
+
+            .menu.open {
+                display: flex
+            }
+
+            .menu a {
+                display: block;
+                padding: .85rem 0;
+                font-size: 1rem;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .project {
+                grid-template-columns: 1fr;
+                gap: .8rem;
+                padding: 1.8rem
+            }
+
+            .meta {
+                grid-template-columns: 1fr
+            }
+
+            .cred-feature {
+                grid-template-columns: 1fr;
+                padding: 1.8rem
+            }
+        }
+
+        @media (max-width:420px) {
+            .facts {
+                grid-template-columns: 1fr
+            }
+
+            .fact {
+                border-right: 0 !important;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .fact:last-child {
+                border-bottom: 0
+            }
+
+            .card {
+                padding: 1.6rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <header id="top">
+        <div class="wrap nav">
+            <a class="logo" href="#inicio" aria-label="Bruce Pacheco, inicio"><span class="mark">BP</span>Bruce
+                Pacheco</a>
+            <nav aria-label="Navegación principal">
+                <ul class="menu" id="menu">
+                    <li><a href="#sobre-mi">Sobre mí</a></li>
+                    <li><a href="#experiencia">Experiencia</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#credenciales">Credenciales</a></li>
+                </ul>
+            </nav>
+            <a class="nav-cta" href="#contacto">Contacto</a>
+            <button class="toggle" type="button" aria-controls="menu" aria-expanded="false"
+                aria-label="Abrir menú"><span></span></button>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <!-- Inicio -->
+        <div class="hero" id="inicio">
+            <div class="bg-glow" aria-hidden="true">
+                <div class="bg-grid"></div>
+            </div>
+            <div class="wrap">
+                <span class="badge reveal"><b>DESDE 2008</b>Infraestructura · Sistemas · Cloud</span>
+                <h1 class="reveal">Infraestructura<br><span class="grad">que sostiene la operación.</span></h1>
+                <p class="lead reveal">Soy <strong>Bruce Pacheco</strong>, profesional de infraestructura y consultoría
+                    tecnológica. Implemento y administro servidores, virtualización, redes y servicios en la nube para
+                    la operación diaria de las empresas.</p>
+                <div class="actions reveal">
+                    <a class="btn btn-primary" href="#proyectos">Ver proyectos
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg></a>
+                    <a class="btn btn-ghost" href="#credenciales">Credenciales</a>
+                </div>
+
+                <div class="facts reveal" role="list">
+                    <div class="fact" role="listitem">
+                        <div class="num">2008</div>
+                        <div class="lbl">Inicio de trayectoria profesional en TI</div>
+                    </div>
+                    <div class="fact" role="listitem">
+                        <div class="num">7</div>
+                        <div class="lbl">Credenciales Microsoft obtenidas</div>
+                    </div>
+                    <div class="fact" role="listitem">
+                        <div class="num">AZ-104</div>
+                        <div class="lbl">Azure Administrator Associate</div>
+                    </div>
+                    <div class="fact" role="listitem">
+                        <div class="num">LTI</div>
+                        <div class="lbl">Licenciatura en Tecnologías de Información</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wrap divider"></div>
+
+        <!-- Sobre mí -->
+        <section id="sobre-mi">
+            <div class="wrap about">
+                <div class="about-text">
+                    <div class="kicker reveal">Sobre mí</div>
+                    <h2 class="reveal">Experiencia práctica, <span>aprendizaje constante.</span></h2>
+                    <p class="reveal" style="margin-top:1.8rem">Desde 2008 ofrezco servicios de <strong>soporte,
+                            infraestructura y consultoría tecnológica</strong>. Mi trabajo se ha centrado en implementar
+                        y mantener los entornos de los que dependen las aplicaciones de negocio.</p>
+                    <p class="reveal">Mi experiencia incluye servidores Windows y Linux, plataformas de virtualización,
+                        contenedores, redes, Microsoft 365 e infraestructura en Azure y AWS.</p>
+                    <p class="reveal">Hoy fortalezco mi formación en <strong>cloud, redes, seguridad y arquitectura de
+                            soluciones</strong>, combinando la experiencia de campo con la certificación profesional.
+                    </p>
+                </div>
+                <ol class="timeline reveal" aria-label="Trayectoria">
+                    <li>
+                        <div class="yr">2008</div>
+                        <h3>Servicios de TI</h3>
+                        <p>Soporte técnico, mantenimiento y consultoría tecnológica.</p>
+                    </li>
+                    <li>
+                        <div class="yr">Infraestructura</div>
+                        <h3>Servidores y sistemas empresariales</h3>
+                        <p>Windows Server, Linux, virtualización y redes para aplicaciones de negocio.</p>
+                    </li>
+                    <li>
+                        <div class="yr">Cloud</div>
+                        <h3>Microsoft 365, Azure y AWS</h3>
+                        <p>Tenants, Exchange Online, máquinas virtuales y publicación web.</p>
+                    </li>
+                    <li class="now">
+                        <div class="yr">Hoy</div>
+                        <h3>Especialización en curso</h3>
+                        <p>Redes, seguridad y arquitectura de soluciones en la nube.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Experiencia -->
+        <section id="experiencia">
+            <div class="wrap">
+                <div class="kicker reveal">Experiencia</div>
+                <h2 class="reveal">Áreas donde <span>trabajo a diario.</span></h2>
+                <div class="grid">
+                    <article class="card reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="7" rx="2" />
+                                <rect x="3" y="13" width="18" height="7" rx="2" />
+                                <path d="M7 7.5h.01M7 16.5h.01" />
+                            </svg></div>
+                        <h3>Infraestructura y sistemas</h3>
+                        <p>Instalación y configuración de Windows Server para aplicaciones empresariales, servidores
+                            Linux con servicios de archivos y dispositivos de red. Migración y restauración de bases de
+                            datos para la continuidad operativa.</p>
+                        <div class="tags"><span class="tag">Windows Server</span><span class="tag">Linux</span><span
+                                class="tag">Redes</span><span class="tag">Servidores de archivos</span></div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                aria-hidden="true">
+                                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
+                                <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+                            </svg></div>
+                        <h3>Virtualización y contenedores</h3>
+                        <p>Implementación de entornos virtualizados y despliegue con Docker de servicios internos para
+                            clientes: archivos, aplicaciones, herramientas administrativas y automatización.</p>
+                        <div class="tags"><span class="tag">Proxmox VE</span><span class="tag">KVM</span><span
+                                class="tag">LXD</span><span class="tag">Docker</span><span
+                                class="tag">VMware</span><span class="tag">VirtualBox</span></div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                aria-hidden="true">
+                                <path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z" />
+                            </svg></div>
+                        <h3>Microsoft 365 y Azure</h3>
+                        <p>Configuración de tenants, Exchange Online y administración de buzones. Administración de
+                            máquinas virtuales e infraestructura en Microsoft Azure.</p>
+                        <div class="tags"><span class="tag">Microsoft 365</span><span class="tag">Exchange
+                                Online</span><span class="tag">Azure</span></div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                            </svg></div>
+                        <h3>Publicación web en la nube</h3>
+                        <p>Implementación de sitios web sobre infraestructura en Azure y AWS, con almacenamiento y
+                            distribución de contenido, y administración de DNS.</p>
+                        <div class="tags"><span class="tag">AWS</span><span class="tag">Amazon S3</span><span
+                                class="tag">CloudFront</span><span class="tag">Cloudflare DNS</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyectos -->
+        <section id="proyectos">
+            <div class="wrap">
+                <div class="kicker reveal">Proyectos</div>
+                <h2 class="reveal">Implementaciones <span>en entornos reales.</span></h2>
+                <div class="projects">
+                    <article class="project reveal">
+                        <div class="idx">01</div>
+                        <div>
+                            <h3>Infraestructura virtualizada para aplicaciones empresariales</h3>
+                            <p>Implementación de entornos para aplicaciones de negocio: Windows Server como servidor de
+                                aplicaciones sobre Proxmox VE y estaciones Windows como terminales de los usuarios.</p>
+                            <dl class="meta">
+                                <div>
+                                    <dt>Plataforma</dt>
+                                    <dd>Proxmox VE</dd>
+                                </div>
+                                <div>
+                                    <dt>Servidor</dt>
+                                    <dd>Windows Server</dd>
+                                </div>
+                                <div>
+                                    <dt>Terminales</dt>
+                                    <dd>Windows</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </article>
+                    <article class="project reveal">
+                        <div class="idx">02</div>
+                        <div>
+                            <h3>Publicación de sitios web en infraestructura cloud</h3>
+                            <p>Implementación de sitios web en Azure y AWS, utilizando Amazon S3 y CloudFront para
+                                almacenamiento y distribución de contenido, y Cloudflare para la administración de DNS,
+                                según los requerimientos de cada proyecto.</p>
+                            <dl class="meta">
+                                <div>
+                                    <dt>Cloud</dt>
+                                    <dd>Azure · AWS</dd>
+                                </div>
+                                <div>
+                                    <dt>Contenido</dt>
+                                    <dd>S3 · CloudFront</dd>
+                                </div>
+                                <div>
+                                    <dt>DNS</dt>
+                                    <dd>Cloudflare</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </article>
+                </div>
+                <p class="note reveal">Los proyectos se describen sin información que identifique a los clientes.</p>
+            </div>
+        </section>
+
+        <!-- Credenciales -->
+        <section id="credenciales">
+            <div class="wrap">
+                <div class="kicker reveal">Credenciales</div>
+                <h2 class="reveal">Certificación <span>Microsoft.</span></h2>
+
+                <div class="cred-feature reveal">
+                    <div>
+                        <div class="lvl">Certificación principal · Associate</div>
+                        <h3>Azure Administrator Associate</h3>
+                        <p>Administración de identidades, almacenamiento, cómputo y redes virtuales en Microsoft Azure.
+                        </p>
+                    </div>
+                    <div class="code" aria-hidden="true">AZ-104</div>
+                </div>
+
+                <div class="cred-groups">
+                    <div class="cred-group reveal">
+                        <h4>Cloud e infraestructura</h4>
+                        <ul class="cred-list">
+                            <li><b>AZ-104</b><span>Azure Administrator</span></li>
+                            <li><b>AZ-900</b><span>Azure Fundamentals</span></li>
+                        </ul>
+                    </div>
+                    <div class="cred-group reveal">
+                        <h4>Microsoft 365 y seguridad</h4>
+                        <ul class="cred-list">
+                            <li><b>MS-900</b><span>Microsoft 365 Fundamentals</span></li>
+                            <li><b>SC-900</b><span>Seguridad, cumplimiento e identidad</span></li>
+                        </ul>
+                    </div>
+                    <div class="cred-group reveal">
+                        <h4>IA y Copilot</h4>
+                        <ul class="cred-list">
+                            <li><b>AI-900</b><span>Azure AI Fundamentals</span></li>
+                            <li><b>AB-730</b><span>Microsoft 365 Copilot</span></li>
+                            <li><b>AB-731</b><span>Microsoft 365 Copilot</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reveal" style="margin-top:4rem">
+                    <div class="kicker">En formación</div>
+                    <p class="sec-intro" style="margin-top:0">Áreas que estoy desarrollando actualmente. No representan
+                        certificaciones obtenidas.</p>
+                    <div class="focus"><span class="tag">Redes en Azure</span><span class="tag">Identidad y
+                            acceso</span><span class="tag">Seguridad cloud</span><span class="tag">Arquitectura de
+                            soluciones</span><span class="tag">AWS</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto" style="padding-top:0">
+            <div class="wrap">
+                <div class="contact reveal">
+                    <div class="kicker" style="justify-content:center">Contacto</div>
+                    <h2>Hablemos de <span>tecnología.</span></h2>
+                    <p>Consulta mis repositorios, laboratorios y documentación técnica en GitHub.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="https://github.com/brucepacheco" target="_blank"
+                            rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z" />
+                            </svg>
+                            GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap foot">
+            <span>© <span id="year">2026</span> Bruce Pacheco</span>
+            <a href="#top">Volver arriba ↑</a>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var header = document.querySelector('header');
+            var toggle = document.querySelector('.toggle');
+            var menu = document.getElementById('menu');
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            window.addEventListener('scroll', function () { header.classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
+
+            toggle.addEventListener('click', function () {
+                var open = menu.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+            });
+            menu.addEventListener('click', function (e) {
+                if (e.target.tagName === 'A') { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Abrir menú'); }
+            });
+
+            var items = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+                }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+                items.forEach(function (el) { io.observe(el); });
+            } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+            document.querySelectorAll('.card').forEach(function (c) {
+                c.addEventListener('pointermove', function (e) {
+                    var r = c.getBoundingClientRect();
+                    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>
