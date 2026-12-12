@@ -1,0 +1,425 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RecentPosts from '../components/blog/RecentPosts.astro';
+import heroImg from '../assets/img/hero_imagen.png';
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Bruce Pacheco',
+  url: 'https://brucepacheco.github.io/',
+  jobTitle: 'Profesional de infraestructura y consultoría tecnológica',
+  sameAs: [
+    'https://github.com/brucepacheco',
+    'https://www.linkedin.com/in/brucepacheco/',
+    'https://x.com/brucepacheco',
+  ],
+};
+---
+
+<BaseLayout
+  title="Bruce Pacheco | Infraestructura y Consultoría Tecnológica"
+  description="Bruce Pacheco. Profesional de infraestructura y consultoría tecnológica con trayectoria desde 2008: servidores, virtualización, redes, Microsoft 365 y cloud."
+  jsonLd={personJsonLd}
+>
+  <!-- Inicio -->
+  <div class="hero" id="inicio">
+    <div class="bg-glow" aria-hidden="true">
+      <div class="bg-grid"></div>
+    </div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-media reveal">
+          <Image
+            src={heroImg}
+            alt="Bruce Pacheco"
+            width={780}
+            height={1170}
+            widths={[390, 780]}
+            sizes="(max-width: 900px) 280px, 390px"
+            format="webp"
+            quality={82}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero-content">
+          <span class="badge reveal"><b>+15 AÑOS</b>Consultoría · Sistemas · Cloud</span>
+          <h1 class="reveal">Infraestructura<br /><span class="grad">que escala.</span></h1>
+          <p class="lead reveal">
+            Soy <strong>Bruce Pacheco</strong>, profesional de infraestructura y consultoría
+            tecnológica. Implemento y administro servidores, virtualización, redes y servicios en la
+            nube para la operación diaria de las empresas.
+          </p>
+          <div class="actions reveal">
+            <a class="btn btn-primary" href="#proyectos">
+              Ver proyectos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#credenciales">Credenciales</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts reveal" role="list">
+        <div class="fact" role="listitem">
+          <div class="num">2008</div>
+          <div class="lbl">Inicio de trayectoria profesional en TI</div>
+        </div>
+        <div class="fact" role="listitem">
+          <div class="num">7</div>
+          <div class="lbl">Credenciales Microsoft obtenidas</div>
+        </div>
+        <div class="fact" role="listitem">
+          <div class="num">AZ-104</div>
+          <div class="lbl">Azure Administrator Associate</div>
+        </div>
+        <div class="fact" role="listitem">
+          <div class="num">TI</div>
+          <div class="lbl">Profesional en Tecnologías de la Información</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap divider"></div>
+
+  <!-- Publicaciones recientes -->
+  <RecentPosts />
+
+  <!-- Sobre mí -->
+  <section id="sobre-mi">
+    <div class="wrap about">
+      <div class="about-text">
+        <div class="kicker reveal">Sobre mí</div>
+        <h2 class="reveal">Experiencia práctica, <span>aprendizaje constante.</span></h2>
+        <p class="reveal" style="margin-top:1.8rem">
+          Desde 2008 ofrezco servicios de <strong>soporte, infraestructura y consultoría tecnológica</strong>.
+          Mi trabajo se ha centrado en implementar y mantener los entornos de los que dependen las
+          aplicaciones de negocio.
+        </p>
+        <p class="reveal">
+          Mi experiencia incluye servidores Windows y Linux, plataformas de virtualización,
+          contenedores, redes, Microsoft 365 e infraestructura en Azure y AWS.
+        </p>
+        <p class="reveal">
+          Hoy fortalezco mi formación en <strong>cloud, redes, seguridad y arquitectura de soluciones</strong>,
+          combinando la experiencia de campo con la certificación profesional.
+        </p>
+      </div>
+      <ol class="timeline reveal" aria-label="Trayectoria">
+        <li>
+          <div class="yr">2008</div>
+          <h3>Servicios de TI</h3>
+          <p>Soporte técnico, mantenimiento y consultoría tecnológica.</p>
+        </li>
+        <li>
+          <div class="yr">Infraestructura</div>
+          <h3>Servidores y sistemas empresariales</h3>
+          <p>Windows Server, Linux, virtualización y redes para aplicaciones de negocio.</p>
+        </li>
+        <li>
+          <div class="yr">Cloud</div>
+          <h3>Microsoft 365, Azure y AWS</h3>
+          <p>Tenants, Exchange Online, máquinas virtuales y publicación web.</p>
+        </li>
+        <li class="now">
+          <div class="yr">Hoy</div>
+          <h3>Especialización en curso</h3>
+          <p>Redes, seguridad y arquitectura de soluciones en la nube.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Experiencia -->
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="kicker reveal">Experiencia</div>
+      <h2 class="reveal">Áreas donde <span>trabajo a diario.</span></h2>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="7" rx="2"></rect>
+              <rect x="3" y="13" width="18" height="7" rx="2"></rect>
+              <path d="M7 7.5h.01M7 16.5h.01"></path>
+            </svg>
+          </div>
+          <h3>Infraestructura y sistemas</h3>
+          <p>
+            Instalación y configuración de Windows Server para aplicaciones empresariales, servidores
+            Linux con servicios de archivos y dispositivos de red. Migración y restauración de bases de
+            datos para la continuidad operativa.
+          </p>
+          <div class="tags">
+            <span class="tag">Windows Server</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Redes</span>
+            <span class="tag">Servidores de archivos</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path>
+              <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path>
+            </svg>
+          </div>
+          <h3>Virtualización y contenedores</h3>
+          <p>
+            Implementación de entornos virtualizados y despliegue con Docker de servicios internos para
+            clientes: archivos, aplicaciones, herramientas administrativas y automatización.
+          </p>
+          <div class="tags">
+            <span class="tag">Proxmox VE</span>
+            <span class="tag">KVM</span>
+            <span class="tag">LXD</span>
+            <span class="tag">Docker</span>
+            <span class="tag">VMware</span>
+            <span class="tag">VirtualBox</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"></path>
+            </svg>
+          </div>
+          <h3>Microsoft 365 y Azure</h3>
+          <p>
+            Configuración de tenants, Exchange Online y administración de buzones. Administración de
+            máquinas virtuales e infraestructura en Microsoft Azure.
+          </p>
+          <div class="tags">
+            <span class="tag">Microsoft 365</span>
+            <span class="tag">Exchange Online</span>
+            <span class="tag">Azure</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+            </svg>
+          </div>
+          <h3>Publicación web en la nube</h3>
+          <p>
+            Implementación de sitios web sobre infraestructura en Azure y AWS, con almacenamiento y
+            distribución de contenido, y administración de DNS.
+          </p>
+          <div class="tags">
+            <span class="tag">AWS</span>
+            <span class="tag">Amazon S3</span>
+            <span class="tag">CloudFront</span>
+            <span class="tag">Cloudflare DNS</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="kicker reveal">Proyectos</div>
+      <h2 class="reveal">Implementaciones <span>en entornos reales.</span></h2>
+      <div class="projects">
+        <article class="project reveal">
+          <div class="idx">01</div>
+          <div>
+            <h3>Infraestructura virtualizada para aplicaciones empresariales</h3>
+            <p>
+              Implementación de entornos para aplicaciones de negocio: Windows Server como servidor de
+              aplicaciones sobre Proxmox VE y estaciones Windows como terminales de los usuarios.
+            </p>
+            <dl class="meta">
+              <div>
+                <dt>Plataforma</dt>
+                <dd>Proxmox VE</dd>
+              </div>
+              <div>
+                <dt>Servidor</dt>
+                <dd>Windows Server</dd>
+              </div>
+              <div>
+                <dt>Terminales</dt>
+                <dd>Windows</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="idx">02</div>
+          <div>
+            <h3>Publicación de sitios web en infraestructura cloud</h3>
+            <p>
+              Implementación de sitios web en Azure y AWS, utilizando Amazon S3 y CloudFront para
+              almacenamiento y distribución de contenido, y Cloudflare para la administración de DNS,
+              según los requerimientos de cada proyecto.
+            </p>
+            <dl class="meta">
+              <div>
+                <dt>Cloud</dt>
+                <dd>Azure · AWS</dd>
+              </div>
+              <div>
+                <dt>Contenido</dt>
+                <dd>S3 · CloudFront</dd>
+              </div>
+              <div>
+                <dt>DNS</dt>
+                <dd>Cloudflare</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </div>
+      <p class="note reveal">Los proyectos se describen sin información que identifique a los clientes.</p>
+    </div>
+  </section>
+
+  <!-- Credenciales -->
+  <section id="credenciales">
+    <div class="wrap">
+      <div class="kicker reveal">Credenciales</div>
+      <h2 class="reveal">Certificación <span>Microsoft.</span></h2>
+
+      <div class="cred-feature reveal">
+        <div>
+          <div class="lvl">Certificación principal · Associate</div>
+          <h3>Azure Administrator Associate</h3>
+          <p>
+            Administración de identidades, almacenamiento, cómputo y redes virtuales en Microsoft Azure.
+          </p>
+        </div>
+        <div class="code" aria-hidden="true">AZ-104</div>
+      </div>
+
+      <div class="cred-groups">
+        <div class="cred-group reveal">
+          <h4>Cloud e infraestructura</h4>
+          <ul class="cred-list">
+            <li><b>AZ-104</b><span>Azure Administrator</span></li>
+            <li><b>AZ-900</b><span>Azure Fundamentals</span></li>
+          </ul>
+        </div>
+        <div class="cred-group reveal">
+          <h4>Microsoft 365 y seguridad</h4>
+          <ul class="cred-list">
+            <li><b>MS-900</b><span>Microsoft 365 Fundamentals</span></li>
+            <li><b>SC-900</b><span>Seguridad, cumplimiento e identidad</span></li>
+          </ul>
+        </div>
+        <div class="cred-group reveal">
+          <h4>IA y Copilot</h4>
+          <ul class="cred-list">
+            <li><b>AI-900</b><span>Azure AI Fundamentals</span></li>
+            <li><b>AB-730</b><span>Microsoft 365 Copilot</span></li>
+            <li><b>AB-731</b><span>Microsoft 365 Copilot</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:4rem">
+        <div class="kicker">En formación</div>
+        <p class="sec-intro" style="margin-top:0">
+          Áreas que estoy desarrollando actualmente. No representan certificaciones obtenidas.
+        </p>
+        <div class="focus">
+          <span class="tag">Redes en Azure</span>
+          <span class="tag">Identidad y acceso</span>
+          <span class="tag">Seguridad cloud</span>
+          <span class="tag">Arquitectura de soluciones</span>
+          <span class="tag">AWS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div class="contact-main">
+          <div class="kicker">Contacto</div>
+          <h2>Hablemos de <span>tecnología.</span></h2>
+          <p>
+            Disponible para consultoría en infraestructura, arquitectura cloud y proyectos estratégicos.
+            Conecta conmigo en mis redes o revisa mis repositorios.
+          </p>
+          <div class="contact-links">
+            <a
+              class="contact-link"
+              href="https://github.com/brucepacheco"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"
+                ></path>
+              </svg>
+              GitHub
+            </a>
+            <a
+              class="contact-link"
+              href="https://www.linkedin.com/in/brucepacheco/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 8.98h3.96V21H3V8.98zm7.48 0H14.3v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-3.96v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-3.96V8.98z"
+                ></path>
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              class="contact-link"
+              href="https://x.com/brucepacheco"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                ></path>
+              </svg>
+              X
+            </a>
+          </div>
+        </div>
+        <div class="contact-assistant">
+          <div class="assistant-badge">Atención directa</div>
+          <h3>Contacto con mi asistente</h3>
+          <p>
+            Para contactarme, escribe a Filomeno Ramón, mi asistente IA. Él me hará llegar tu mensaje y
+            coordinará la respuesta.
+          </p>
+          <button type="button" class="btn btn-primary" id="contact-assistant-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+            Escribir a Filomeno Ramón
+          </button>
+          <noscript>
+            <p class="assistant-noscript">
+              Activa JavaScript para abrir tu cliente de correo o contáctame por LinkedIn o X.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

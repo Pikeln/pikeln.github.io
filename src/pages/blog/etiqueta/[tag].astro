@@ -1,0 +1,58 @@
+---
+import '../../../styles/blog.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleCard from '../../../components/blog/ArticleCard.astro';
+import { getBlogPosts, getTags, slugify, type BlogPost } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts();
+  const tags = getTags(posts);
+
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: {
+      tagName: tag.name,
+      posts: posts.filter((post) => post.data.tags.some((t) => slugify(t) === tag.slug)),
+    },
+  }));
+}
+
+interface Props {
+  tagName: string;
+  posts: BlogPost[];
+}
+
+const { tagName, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`Etiqueta: ${tagName} | Blog | Bruce Pacheco`}
+  description={`Artículos etiquetados con ${tagName} en el blog técnico de Bruce Pacheco.`}
+>
+  <div class="blog-hero">
+    <div class="bg-glow" aria-hidden="true">
+      <div class="bg-grid"></div>
+    </div>
+    <div class="wrap">
+      <a class="article-back" href="/blog/">← Todos los artículos</a>
+      <div class="kicker">Etiqueta</div>
+      <h1>#{tagName}</h1>
+      <p class="lead">
+        {posts.length} {posts.length === 1 ? 'artículo relacionado' : 'artículos relacionados'} con
+        esta etiqueta.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap divider"></div>
+
+  <section class="blog-section" aria-label={`Artículos con la etiqueta ${tagName}`}>
+    <div class="wrap">
+      <div class="blog-grid">
+        {posts.map((post) => (
+          <ArticleCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

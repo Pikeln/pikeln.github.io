@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada | Bruce Pacheco"
+  description="La página que buscas no existe o fue movida."
+  noindex={true}
+>
+  <section class="hero">
+    <div class="bg-glow" aria-hidden="true">
+      <div class="bg-grid"></div>
+    </div>
+    <div class="wrap">
+      <div class="kicker">Error 404</div>
+      <h1>Página <span class="grad">no encontrada.</span></h1>
+      <p class="lead">
+        El recurso que intentas consultar no existe o cambió de ubicación. Puedes regresar al inicio
+        o explorar el blog técnico.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">Ir al inicio</a>
+        <a class="btn btn-ghost" href="/blog/">Ir al blog</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

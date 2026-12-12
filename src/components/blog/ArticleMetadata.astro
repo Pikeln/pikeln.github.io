@@ -1,0 +1,31 @@
+---
+import { formatDateMX } from '../../lib/blog';
+
+interface Props {
+  publishedAt: Date;
+  updatedAt?: Date;
+  readingMinutes: number;
+  draft?: boolean;
+}
+
+const { publishedAt, updatedAt, readingMinutes, draft = false } = Astro.props;
+const hasUpdate =
+  updatedAt && updatedAt.toISOString().slice(0, 10) !== publishedAt.toISOString().slice(0, 10);
+---
+
+<div class="article-meta">
+  <span class="article-meta-item">
+    Publicado el{' '}
+    <time datetime={publishedAt.toISOString()}>{formatDateMX(publishedAt)}</time>
+  </span>
+  {
+    hasUpdate && updatedAt && (
+      <span class="article-meta-item">
+        · Actualizado el{' '}
+        <time datetime={updatedAt.toISOString()}>{formatDateMX(updatedAt)}</time>
+      </span>
+    )
+  }
+  <span class="article-meta-item">· {readingMinutes} min de lectura</span>
+  {draft && <span class="draft-pill">Borrador (solo local)</span>}
+</div>

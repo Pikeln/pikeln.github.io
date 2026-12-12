@@ -1,0 +1,24 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import type { BlogPost } from '../../lib/blog';
+
+interface Props {
+  posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+  posts.length > 0 && (
+    <section class="related-section" aria-labelledby="related-heading">
+      <div class="kicker">Seguir leyendo</div>
+      <h2 id="related-heading">Artículos <span>relacionados.</span></h2>
+      <div class="blog-grid">
+        {posts.map((post) => (
+          <ArticleCard post={post} />
+        ))}
+      </div>
+    </section>
+  )
+}

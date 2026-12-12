@@ -1,0 +1,32 @@
+---
+import type { BlogPost } from '../../lib/blog';
+
+interface Props {
+  previousPost?: BlogPost;
+  nextPost?: BlogPost;
+}
+
+const { previousPost, nextPost } = Astro.props;
+---
+
+{
+  (previousPost || nextPost) && (
+    <nav class="article-nav" aria-label="Navegación entre artículos">
+      {previousPost ? (
+        <a class="article-nav-link" href={`/blog/${previousPost.id}/`}>
+          <span class="article-nav-dir">← Artículo anterior</span>
+          <span class="article-nav-title">{previousPost.data.title}</span>
+        </a>
+      ) : (
+        <div />
+      )}
+
+      {nextPost && (
+        <a class="article-nav-link next" href={`/blog/${nextPost.id}/`}>
+          <span class="article-nav-dir">Artículo siguiente →</span>
+          <span class="article-nav-title">{nextPost.data.title}</span>
+        </a>
+      )}
+    </nav>
+  )
+}

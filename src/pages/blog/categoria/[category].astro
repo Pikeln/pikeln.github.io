@@ -1,0 +1,79 @@
+---
+import '../../../styles/blog.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleCard from '../../../components/blog/ArticleCard.astro';
+import { getBlogPosts, getCategories, slugify, type BlogPost } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts();
+  const categories = getCategories(posts);
+
+  return categories.map((cat) => ({
+    params: { category: cat.slug },
+    props: {
+      categoryName: cat.name,
+      categorySlug: cat.slug,
+      posts: posts.filter((post) => slugify(post.data.category) === cat.slug),
+      allCategories: categories,
+      totalCount: posts.length,
+    },
+  }));
+}
+
+interface Props {
+  categoryName: string;
+  categorySlug: string;
+  posts: BlogPost[];
+  allCategories: { name: string; slug: string; count: number }[];
+  totalCount: number;
+}
+
+const { categoryName, categorySlug, posts, allCategories, totalCount } = Astro.props;
+---
+
+<BaseLayout
+  title={`${categoryName} | Blog | Bruce Pacheco`}
+  description={`Artículos técnicos de la categoría ${categoryName} en el blog de Bruce Pacheco.`}
+>
+  <div class="blog-hero">
+    <div class="bg-glow" aria-hidden="true">
+      <div class="bg-grid"></div>
+    </div>
+    <div class="wrap">
+      <a class="article-back" href="/blog/">← Todos los artículos</a>
+      <div class="kicker">Categoría</div>
+      <h1>{categoryName}</h1>
+      <p class="lead">
+        {posts.length} {posts.length === 1 ? 'artículo publicado' : 'artículos publicados'} en esta
+        categoría.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap divider"></div>
+
+  <section class="blog-section" aria-label={`Artículos en ${categoryName}`}>
+    <div class="wrap">
+      <nav class="blog-filters" aria-label="Filtrar por categoría">
+        <a class="filter-pill" href="/blog/">
+          Todos <span>({totalCount})</span>
+        </a>
+        {allCategories.map((cat) => (
+          <a
+            class="filter-pill"
+            href={`/blog/categoria/${cat.slug}/`}
+            aria-current={cat.slug === categorySlug ? 'page' : undefined}
+          >
+            {cat.name} <span>({cat.count})</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="blog-grid">
+        {posts.map((post) => (
+          <ArticleCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

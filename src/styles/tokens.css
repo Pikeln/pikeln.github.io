@@ -1,0 +1,18 @@
+:root {
+    --bg: #07090f;
+    --bg-2: #0b0f18;
+    --surface: rgba(255, 255, 255, .035);
+    --surface-2: rgba(255, 255, 255, .06);
+    --line: rgba(255, 255, 255, .08);
+    --line-2: rgba(255, 255, 255, .14);
+    --text: #e8edf5;
+    --muted: #8b95a7;
+    --soft: #b9c2d0;
+    --accent: #66d1ff;
+    --accent-2: #8b9dff;
+    --gold: #d9b979;
+    --radius: 20px;
+    --max: 1160px;
+    --font: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}

@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import { estimateReadingTime, formatDateMX, slugify, type BlogPost } from '../../lib/blog';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const readingMinutes = estimateReadingTime(post.body);
+const categorySlug = slugify(post.data.category);
+---
+
+<article class="card article-card">
+  {
+    post.data.coverImage && (
+      <a class="article-card-cover" href={`/blog/${post.id}/`} tabindex="-1" aria-hidden="true">
+        <Image
+          src={post.data.coverImage}
+          alt={post.data.coverAlt ?? post.data.title}
+          width={720}
+          format="webp"
+          quality={80}
+        />
+      </a>
+    )
+  }
+
+  <div class="article-card-top">
+    <a class="article-category" href={`/blog/categoria/${categorySlug}/`}>
+      {post.data.category}
+    </a>
+    {post.data.draft && <span class="draft-pill">Borrador</span>}
+  </div>
+
+  <h3>
+    <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+  </h3>
+
+  <p class="article-card-desc">{post.data.description}</p>
+
+  {
+    post.data.tags.length > 0 && (
+      <div class="tags">
+        {post.data.tags.slice(0, 4).map((tag) => (
+          <a class="tag" href={`/blog/etiqueta/${slugify(tag)}/`}>
+            {tag}
+          </a>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="article-card-footer">
+    <span>
+      <time datetime={post.data.publishedAt.toISOString()}>
+        {formatDateMX(post.data.publishedAt)}
+      </time>
+      {' · '}
+      {readingMinutes} min de lectura
+    </span>
+    <a class="article-read-more" href={`/blog/${post.id}/`}>
+      Leer artículo →
+    </a>
+  </div>
+</article>

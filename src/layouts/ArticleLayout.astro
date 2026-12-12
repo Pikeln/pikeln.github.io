@@ -1,0 +1,96 @@
+---
+import '../styles/blog.css';
+import BaseLayout from './BaseLayout.astro';
+import ArticleHeader from '../components/blog/ArticleHeader.astro';
+import ArticleNavigation from '../components/blog/ArticleNavigation.astro';
+import RelatedArticles from '../components/blog/RelatedArticles.astro';
+import { slugify, type BlogPost } from '../lib/blog';
+
+interface Props {
+  post: BlogPost;
+  previousPost?: BlogPost;
+  nextPost?: BlogPost;
+  relatedPosts: BlogPost[];
+}
+
+const { post, previousPost, nextPost, relatedPosts } = Astro.props;
+const canonicalUrl = new URL(`/blog/${post.id}/`, Astro.site).toString();
+const ogImage = post.data.coverImage?.src;
+
+const blogPostingJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  inLanguage: 'es-MX',
+  datePublished: post.data.publishedAt.toISOString(),
+  dateModified: (post.data.updatedAt ?? post.data.publishedAt).toISOString(),
+  articleSection: post.data.category,
+  keywords: post.data.tags.join(', '),
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  author: {
+    '@type': 'Person',
+    name: 'Bruce Pacheco',
+    url: 'https://brucepacheco.github.io/',
+  },
+  publisher: {
+    '@type': 'Person',
+    name: 'Bruce Pacheco',
+    url: 'https://brucepacheco.github.io/',
+  },
+  ...(ogImage ? { image: new URL(ogImage, Astro.site).toString() } : {}),
+};
+---
+
+<BaseLayout
+  title={`${post.data.title} | Blog técnico de Bruce Pacheco`}
+  description={post.data.description}
+  ogType="article"
+  ogImage={ogImage}
+  publishedTime={post.data.publishedAt.toISOString()}
+  modifiedTime={(post.data.updatedAt ?? post.data.publishedAt).toISOString()}
+  noindex={post.data.draft}
+  jsonLd={blogPostingJsonLd}
+>
+  <article class="article-page">
+    <div class="bg-glow" aria-hidden="true">
+      <div class="bg-grid"></div>
+    </div>
+
+    <div class="article-wrap">
+      <a class="article-back" href="/blog/">← Volver al blog</a>
+
+      <ArticleHeader post={post} />
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      {
+        post.data.tags.length > 0 && (
+          <div class="article-tags" aria-label="Etiquetas del artículo">
+            <span class="article-tags-label">Etiquetas:</span>
+            {post.data.tags.map((tag) => (
+              <a class="tag" href={`/blog/etiqueta/${slugify(tag)}/`}>
+                {tag}
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      <ArticleNavigation previousPost={previousPost} nextPost={nextPost} />
+    </div>
+
+    {
+      relatedPosts.length > 0 && (
+        <div class="wrap">
+          <RelatedArticles posts={relatedPosts} />
+        </div>
+      )
+    }
+  </article>
+</BaseLayout>

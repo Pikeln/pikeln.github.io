@@ -1,0 +1,157 @@
+---
+import '../../styles/blog.css';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/blog/ArticleCard.astro';
+import {
+  estimateReadingTime,
+  formatDateMX,
+  getBlogPosts,
+  getCategories,
+  slugify,
+} from '../../lib/blog';
+
+const posts = await getBlogPosts();
+const categories = getCategories(posts);
+const featuredPost = posts.find((post) => post.data.featured) ?? posts[0];
+const remainingPosts = featuredPost ? posts.filter((post) => post.id !== featuredPost.id) : [];
+
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Blog técnico | Bruce Pacheco',
+  description:
+    'Notas técnicas, guías prácticas y aprendizajes sobre infraestructura, servidores, virtualización, cloud y automatización.',
+  url: new URL('/blog/', Astro.site).toString(),
+  inLanguage: 'es-MX',
+  author: {
+    '@type': 'Person',
+    name: 'Bruce Pacheco',
+    url: 'https://brucepacheco.github.io/',
+  },
+};
+---
+
+<BaseLayout
+  title="Blog | Bruce Pacheco"
+  description="Notas técnicas, guías prácticas y aprendizajes sobre infraestructura, servidores, virtualización, cloud y automatización."
+  jsonLd={blogJsonLd}
+>
+  <div class="blog-hero">
+    <div class="bg-glow" aria-hidden="true">
+      <div class="bg-grid"></div>
+    </div>
+    <div class="wrap">
+      <div class="kicker">Blog técnico</div>
+      <h1>Infraestructura, cloud <span class="grad">y práctica diaria.</span></h1>
+      <p class="lead">
+        Artículos técnicos, notas de laboratorio y documentación práctica sobre servidores,
+        virtualización, redes, Microsoft 365, Azure, AWS y automatización.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap divider"></div>
+
+  <section class="blog-section" aria-label="Listado de artículos">
+    <div class="wrap">
+      {
+        categories.length > 0 && (
+          <nav class="blog-filters" aria-label="Filtrar por categoría">
+            <a class="filter-pill" href="/blog/" aria-current="page">
+              Todos <span>({posts.length})</span>
+            </a>
+            {categories.map((cat) => (
+              <a class="filter-pill" href={`/blog/categoria/${cat.slug}/`}>
+                {cat.name} <span>({cat.count})</span>
+              </a>
+            ))}
+          </nav>
+        )
+      }
+
+      {
+        posts.length === 0 ? (
+          <div class="blog-empty">
+            <div class="kicker">Próximamente</div>
+            <h2>Primeros artículos en preparación.</h2>
+            <p>
+              Este espacio reunirá guías técnicas, notas de laboratorio y experiencias reales en
+              infraestructura, virtualización y servicios en la nube. Por ahora no hay artículos
+              publicados.
+            </p>
+            <div class="actions" style="margin-top:0">
+              <a class="btn btn-primary" href="/">
+                Volver al sitio principal
+              </a>
+              <a class="btn btn-ghost" href="/rss.xml">
+                Suscribirse vía RSS
+              </a>
+            </div>
+          </div>
+        ) : (
+          <>
+            {featuredPost && (
+              <article
+                class:list={['featured-card', { 'has-cover': Boolean(featuredPost.data.coverImage) }]}
+              >
+                <div>
+                  <div class="article-card-top">
+                    <span class="badge">
+                      <b>DESTACADO</b>
+                      <a href={`/blog/categoria/${slugify(featuredPost.data.category)}/`}>
+                        {featuredPost.data.category}
+                      </a>
+                    </span>
+                    {featuredPost.data.draft && <span class="draft-pill">Borrador</span>}
+                  </div>
+                  <h2>
+                    <a href={`/blog/${featuredPost.id}/`}>{featuredPost.data.title}</a>
+                  </h2>
+                  <p>{featuredPost.data.description}</p>
+                  <div class="article-card-footer" style="margin-top:0">
+                    <span>
+                      <time datetime={featuredPost.data.publishedAt.toISOString()}>
+                        {formatDateMX(featuredPost.data.publishedAt)}
+                      </time>
+                      {' · '}
+                      {estimateReadingTime(featuredPost.body)} min de lectura
+                    </span>
+                    <a class="article-read-more" href={`/blog/${featuredPost.id}/`}>
+                      Leer artículo →
+                    </a>
+                  </div>
+                </div>
+
+                {featuredPost.data.coverImage && (
+                  <a
+                    class="featured-cover"
+                    href={`/blog/${featuredPost.id}/`}
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
+                    <Image
+                      src={featuredPost.data.coverImage}
+                      alt={featuredPost.data.coverAlt ?? featuredPost.data.title}
+                      width={760}
+                      format="webp"
+                      quality={82}
+                    />
+                  </a>
+                )}
+              </article>
+            )}
+
+            {remainingPosts.length > 0 && (
+              <div class="blog-grid">
+                {remainingPosts.map((post) => (
+                  <ArticleCard post={post} />
+                ))}
+              </div>
+            )}
+          </>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

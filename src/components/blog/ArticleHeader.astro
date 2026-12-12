@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import ArticleMetadata from './ArticleMetadata.astro';
+import { estimateReadingTime, slugify, type BlogPost } from '../../lib/blog';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const readingMinutes = estimateReadingTime(post.body);
+const categorySlug = slugify(post.data.category);
+---
+
+<header class="article-header">
+  <div class="kicker">
+    <a href={`/blog/categoria/${categorySlug}/`}>{post.data.category}</a>
+  </div>
+  <h1>{post.data.title}</h1>
+  <p class="article-lead">{post.data.description}</p>
+  <ArticleMetadata
+    publishedAt={post.data.publishedAt}
+    updatedAt={post.data.updatedAt}
+    readingMinutes={readingMinutes}
+    draft={post.data.draft}
+  />
+  {
+    post.data.coverImage && (
+      <figure class="article-cover">
+        <Image
+          src={post.data.coverImage}
+          alt={post.data.coverAlt ?? post.data.title}
+          width={960}
+          format="webp"
+          quality={82}
+          loading="eager"
+        />
+      </figure>
+    )
+  }
+</header>

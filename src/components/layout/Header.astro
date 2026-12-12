@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../../assets/img/bp-bco.png';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+const isHome = currentPath === '/' || currentPath === '/index.html';
+const isBlog = currentPath.startsWith('/blog');
+const homeHref = isHome ? '#inicio' : '/';
+const sectionHref = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+---
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href={homeHref} aria-label="Bruce Pacheco, inicio">
+      <Image
+        class="logo-mark"
+        src={logoImg}
+        alt=""
+        width={120}
+        height={120}
+        format="webp"
+        quality={85}
+        loading="eager"
+        aria-hidden="true"
+      />
+      <span>Bruce Pacheco</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="menu" id="menu">
+        <li><a href={sectionHref('sobre-mi')}>Sobre mí</a></li>
+        <li><a href={sectionHref('experiencia')}>Experiencia</a></li>
+        <li><a href={sectionHref('proyectos')}>Proyectos</a></li>
+        <li><a href={sectionHref('credenciales')}>Credenciales</a></li>
+        <li>
+          <a href="/blog/" aria-current={isBlog ? 'page' : undefined}>Blog</a>
+        </li>
+        <li class="menu-mobile-only">
+          <a href={sectionHref('contacto')}>Contacto</a>
+        </li>
+      </ul>
+    </nav>
+
+    <a class="nav-cta" href={sectionHref('contacto')}>Contacto</a>
+    <button
+      class="toggle"
+      type="button"
+      aria-controls="menu"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+    >
+      <span></span>
+    </button>
+  </div>
+</header>
