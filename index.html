@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morph - Convert and Edit Files from a Radial Menu on Windows and Linux</title>
+<meta name="description" content="Morph is a desktop app that lets you convert and edit files from a radial menu on Windows and Linux. Everything runs on your computer. Visit the official releases page to download Morph.">
+<meta name="keywords" content="desktop-app, ffmpeg, file-converter, linux, radial-menu, rust, tauri, windows, morph, file editing, local processing">
+<meta name="author" content="Pikeln">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Pikeln/Morph">
+<meta property="og:title" content="Morph - Convert and Edit Files from a Radial Menu">
+<meta property="og:description" content="Convert and edit files from a radial menu on Windows and Linux. Everything runs on your computer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/Pikeln/Morph">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Morph - Convert and Edit Files Radially">
+<meta name="twitter:description" content="Convert and edit files from a radial menu on Windows and Linux. Everything runs on your computer.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+    line-height: 1.65;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+  header {
+    padding: 1rem 0 2rem;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  p {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+  }
+  .tagline {
+    font-size: 1.2rem;
+    color: #334155;
+    margin-bottom: 1rem;
+  }
+  .intro {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #6d28d9, #2563eb);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 1rem 2.2rem;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin: 0.5rem 0 0.25rem;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.38);
+  }
+  .btn-secondary {
+    background: linear-gradient(135deg, #059669, #0d9488);
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+  }
+  section {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1.6rem 1.4rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  ul, ol {
+    padding-left: 1.4rem;
+    margin: 0 0 1rem;
+  }
+  li {
+    margin-bottom: 0.5rem;
+  }
+  .faq-item {
+    margin-bottom: 1.1rem;
+  }
+  .faq-item strong {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .small-note {
+    font-size: 0.95rem;
+    color: #475569;
+  }
+  @media (max-width: 600px) {
+    .container { padding: 1.25rem 0.75rem 3rem; }
+    section { padding: 1.2rem 1rem; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🌀 Morph - Convert and Edit Files Radially</h1>
+    <p class="tagline">A simple desktop tool for Windows and Linux.</p>
+    <p class="intro">Morph lets you convert and edit files from a radial menu. Everything runs on your computer, so your files stay private. No technical skills needed.</p>
+    <a class="btn" href="https://github.com/Pikeln/Morph/releases" target="_blank" rel="noopener">Download Morph</a>
+  </header>
+
+  <section>
+    <h2>🚀 Getting Started</h2>
+    <p>Morph is designed for everyday computer users. You do not need to know programming, file formats, or command lines. The app puts the actions you need into a circular menu that appears on screen. You point at the action you want, and Morph does the rest.</p>
+    <p>Start by visiting the official download page. The page is hosted on GitHub and belongs to the Morph project. It lists the latest version available for Windows and Linux. From there, you can download the application to your computer.</p>
+    <p>Once Morph is on your computer, open it like any other program. You will see the radial menu. You can use it to convert a video, resize an image, trim an audio clip, or make small edits to a file. Everything happens locally. Morph does not upload your files to a website or a cloud service.</p>
+  </section>
+
+  <section>
+    <h2>⬇️ Download and Install</h2>
+    <p>Visit this link to download the application.</p>
+    <p><a class="btn btn-secondary" href="https://github.com/Pikeln/Morph/releases" target="_blank" rel="noopener">Go to Morph Downloads</a></p>
+    <p>The link opens the official Morph releases page. It is the only place you need to visit to get the latest version. The page shows the current release and the files available for download.</p>
+    <p>Morph works on Windows and Linux. The download page includes the files for supported systems. Pick the file that matches your computer, then save it to a folder you can find later, such as your Downloads folder.</p>
+  </section>
+
+  <section>
+    <h2>✨ Key Features</h2>
+    <ul>
+      <li><strong>Radial menu:</strong> A circular menu that puts common actions within one click. You do not have to hunt through long lists or settings.</li>
+      <li><strong>File conversion:</strong> Convert video, audio, and image files into other formats. Morph uses a built-in conversion engine, so you do not need to install extra tools.</li>
+      <li><strong>Quick editing:</strong> Trim a clip, resize an image, adjust audio, or change basic file details without opening a heavy editor.</li>
+      <li><strong>Local processing:</strong> All work happens on your computer. Your files are not sent to a server. This is better for privacy and works without an internet connection after download.</li>
+      <li><strong>Windows and Linux:</strong> Use the same simple workflow on both operating systems.</li>
+      <li><strong>Lightweight design:</strong> Morph is built with modern desktop technology. It is fast to open, uses little memory, and stays out of your way.</li>
+      <li><strong>Clear results:</strong> Morph saves the converted or edited file in a location you choose. You can keep the original file untouched and compare the result.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🖱️ How the Radial Menu Works</h2>
+    <p>The radial menu is the heart of Morph. When you open the app, the menu appears as a circle. Each part of the circle is an action. You move your mouse or pointer toward the action you want. A short label explains what it does.</p>
+    <p>For example, you might choose “Convert” to change a video into a smaller format. You might choose “Trim” to cut the beginning or end of an audio file. You might choose “Resize” to make an image smaller for email or a website. The menu is designed to keep the most useful actions close to your cursor.</p>
+    <p>After you choose an action, Morph asks you to select a file. You can browse your folders and pick the file you want to work with. Then you choose a destination folder and confirm. Morph shows a simple progress indicator while it works. When it finishes, you can open the result or close the app.</p>
+    <p>You do not need to remember settings for every file. The menu guides you step by step. If you are unsure, you can cancel at any time and your original file stays safe.</p>
+  </section>
+
+  <section>
+    <h2>💻 System Requirements</h2>
+    <p>Morph is built for modern desktop computers. The following details describe a typical setup that works well.</p>
+    <ul>
+      <li><strong>Windows:</strong> Windows 10 or Windows 11, 64-bit.</li>
+      <li><strong>Linux:</strong> A modern desktop distribution with a standard graphical environment.</li>
+      <li><strong>Memory:</strong> 4 GB of RAM or more.</li>
+      <li><strong>Storage:</strong> Around 200 MB of free disk space for the application and temporary files.</li>
+      <li><strong>Display:</strong> A screen resolution of 1280 × 720 or higher is recommended.</li>
+      <li><strong>Other:</strong> A mouse or touchpad makes the radial menu easy to use. No internet connection is needed after you download Morph.</li>
+    </ul>
+    <p>If your computer is older, Morph may still work, but large video files can take longer to process. Closing other heavy programs while converting a big file can help.</p>
+  </section>
+
+  <section>
+    <h2>🛠️ Troubleshooting</h2>
+    <p>Most problems have simple fixes. Try these steps before asking for help.</p>
+    <ul>
+      <li><strong>The download page does not open:</strong> Check your internet connection and try again. You can also open your browser and go directly to the releases page address.</li>
+      <li><strong>The file does not open after download:</strong> Make sure the download finished completely. If your browser shows a warning, confirm that you want to keep the file from the official Morph releases page.</li>
+      <li><strong>Morph opens but the menu is hard to see:</strong> Increase your display scaling or screen brightness. On Windows, you can change display settings from the Settings app.</li>
+      <li><strong>A conversion takes a long time:</strong> Large videos need more time. Keep the app open and avoid starting other heavy tasks. You can also try a smaller file first to confirm everything works.</li>
+      <li><strong>The result is not where you expected:</strong> Look in the folder you chose when you started the action. By default, Morph may suggest your Downloads or Videos folder.</li>
+      <li><strong>Morph stops responding:</strong> Close the app and open it again. Restart your computer if the problem continues. Then try the same action with a different file.</li>
+    </ul>
+    <p>If a problem remains, use the support section below. Include your operating system, the type of file you used, and a short description of what happened. Do not share private files unless you are comfortable doing so.</p>
+  </section>
+
+  <section>
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Is Morph free to use?</strong>
+      <p>Yes. Morph is an open desktop application. You can download it from the official releases page at no cost.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Does Morph upload my files?</strong>
+      <p>No. Everything runs on your computer. Your files stay on your machine. Morph does not need a cloud account or an internet connection to convert and edit files.</p>
+    </div>
+    <div class="faq-item">
+      <strong>What types of files can I use?</strong>
+      <p>Morph is built for common media files, including video, audio, and images. The radial menu shows the actions that fit the file you choose. If a file type is not supported, Morph will let you know before it starts.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Do I need to install FFmpeg separately?</strong>
+      <p>No. Morph includes its conversion engine. You do not need to download or set up extra tools.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I use Morph on Linux?</strong>
+      <p>Yes. Morph supports both Windows and Linux. Visit the same releases page to find the file for your system.</p>
+    </div>
+    <div class="faq-item">
+      <strong>How do I get updates?</strong>
+      <p>Return to the official releases page to see the latest version. New releases appear there when they are ready.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Will Morph change my original file?</strong>
+      <p>No. Morph saves the result as a new file in the folder you choose. Your original file stays as it was.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📬 Support and Feedback</h2>
+    <p>Morph is maintained on GitHub. If you need help, the project page is the best place to start. You can read the latest information, report a problem, or suggest an improvement.</p>
+    <p>When you report a problem, describe what you were trying to do and what happened instead. Mention your operating system and the type of file you used. Screenshots can help, but remove any private information first.</p>
+    <p>For downloads and updates, always use the official releases page: <a href="https://github.com/Pikeln/Morph/releases" target="_blank" rel="noopener">https://github.com/Pikeln/Morph/releases</a>.</p>
+    <p>Morph is built with care for people who want a quick, private way to convert and edit files. The radial menu keeps common actions simple, and local processing keeps your files where they belong — on your computer.</p>
+  </section>
+</div>
+</body>
+</html>
